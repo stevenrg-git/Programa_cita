@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de Gestión y Control de Citas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Pantalla de acceso (HU-01, HU-02) -->
+<section id="auth">
+  <div class="auth-box">
+    <h1>Agenda de citas</h1>
+    <p class="muted">Reserva, gestiona y controla las citas de tu negocio.</p>
+    <div class="tabs">
+      <button class="tab on" id="t-login" onclick="authTab('login')">Iniciar sesión</button>
+      <button class="tab" id="t-reg" onclick="authTab('reg')">Crear cuenta</button>
+    </div>
+    <form id="f-login" onsubmit="return login(event)">
+      <label>Correo electrónico<input id="l-correo" type="email" required></label>
+      <label>Contraseña<input id="l-pass" type="password" required></label>
+      <button class="btn full">Entrar</button>
+      <p class="demo">Cuentas de prueba:<br>
+        <b>admin@demo.com</b> / Admin123 (administrador)<br>
+        <b>ana@demo.com</b> / Demo1234 (empleado)<br>
+        <b>cliente@demo.com</b> / Demo1234 (cliente)</p>
+    </form>
+    <form id="f-reg" class="hide" onsubmit="return registrar(event)">
+      <label>Nombre completo<input id="r-nombre" required></label>
+      <label>Correo electrónico<input id="r-correo" type="email" required></label>
+      <label>Teléfono<input id="r-tel" required></label>
+      <label>Contraseña<input id="r-pass" type="password" required>
+        <small>Mínimo 8 caracteres, con letras y números.</small></label>
+      <button class="btn full">Crear mi cuenta</button>
+    </form>
+    <p id="auth-msg" class="msg" role="alert"></p>
+  </div>
+</section>
+
+<!-- Aplicación -->
+<div id="app" class="hide">
+  <header>
+    <strong>Agenda de citas</strong>
+    <span id="quien"></span>
+    <button class="btn ghost sm" onclick="logout()">Cerrar sesión</button>
+  </header>
+  <nav id="menu"></nav>
+  <main id="main"></main>
+</div>
+
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
